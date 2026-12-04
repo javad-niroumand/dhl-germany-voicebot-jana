@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="page-type" content="service" />
   <meta name="site-kind" content="other" />
   <title>DHL Privatkunden – Pakete versenden, empfangen &amp; verfolgen | Voicebot Jana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20" />
+  <link rel="stylesheet" href="./styles.css?v=23" />
 </head>
 <body>
+  <a href="#top" class="a11y-skip-link">Zum Hauptinhalt springen</a>
+  <div id="a11yLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <!-- Official DHL Yellow Header -->
   <header class="dhl-header" role="banner">
     <div class="dhl-container">
       <div class="utility-bar" aria-label="Untermenü">
         <a href="#top" class="utility-link is-active" aria-current="page">Privatkunden</a>
         <a href="#geschaeftskunden" class="utility-link">Geschäftskunden</a>
+        <button type="button" class="utility-link utility-a11y-btn" data-open-a11y aria-haspopup="dialog" aria-controls="a11yPanel">♿ Barrierefreiheit</button>
+        <span class="utility-link" style="opacity:0.75;cursor:default;">Demo-Prototyp (nicht offiziell von DHL)</span>
       </div>
       <div class="main-nav-row">
         <a href="#top" class="dhl-logo" aria-label="Zur DHL-Startseite">
@@ -47,7 +52,7 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12zm0 2.25c-4.14 0-7.5 2.02-7.5 4.5V20h15v-1.25c0-2.48-3.36-4.5-7.5-4.5z"/>
             </svg>
-            <span>Login</span>
+            <span>Assistent</span>
           </button>
           <span class="lang-switch" aria-label="Sprachauswahl Deutsch">
             DE
@@ -370,7 +375,7 @@
             </p>
             <div class="promo-cta-row">
               <button type="button" class="btn-dhl-red" data-open-jana>Jetzt mit Jana sprechen</button>
-              <a href="https://static-trial.cognigy.ai/webrtc/?token=9d56470dd93dd948a98bfdae06c67795e4590865551db81e821e5207b26b0bb9" target="_blank" rel="noopener noreferrer" class="btn-dhl-outline">Im Vollbild öffnen</a>
+              <a href="https://static-trial.cognigy.ai/webrtc/?token=a4dc04b86d96c85b2005084723ca6a13c7d04d92041098ba75d3a67126f5e46b" target="_blank" rel="noopener noreferrer" class="btn-dhl-outline">Im Vollbild öffnen</a>
             </div>
           </div>
         </div>
@@ -420,7 +425,7 @@
               <li><a href="#services">Paketankündigung</a></li>
               <li><a href="#services">Packstation</a></li>
               <li><a href="#services">Ablageort</a></li>
-              <li><button type="button" class="dir-btn" data-open-jana>DHL Kundenkonto</button></li>
+              <li><button type="button" class="dir-btn" data-open-jana>Kundenservice</button></li>
             </ul>
           </div>
           <div>
@@ -482,7 +487,7 @@
           <a href="#top">Impressum</a>
           <a href="#top">AGB</a>
           <a href="#top">Datenschutz</a>
-          <a href="#top">Barrierefreiheit</a>
+          <a href="#top" data-open-a11y>Barrierefreiheit</a>
         </div>
         <p class="footer-copy">2026 © DHL Paket GmbH · Prototype Demo (Voicebot Jana 2.0)</p>
       </div>
@@ -546,6 +551,7 @@
             </div>
           </header>
           <iframe id="janaXappIframe" class="jana-xapp-iframe" title="DHL Live-Sendungsverfolgung" allow="camera; microphone; geolocation"></iframe>
+          <div id="janaFaqSideContent" class="jana-faq-side" hidden></div>
         </div>
 
         <div class="jana-console-col">
@@ -568,20 +574,6 @@
         </div>
 
         <div class="jana-studio-controls">
-          <a
-            href="https://webchat-trial.cognigy.ai/v3/4347a89d2a38449e9b77ae96a3145b66f15050b66b771dfbb5e6665583f97979"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="jana-icon-btn"
-            id="janaExternalLink"
-            title="Im Vollbild öffnen"
-            aria-label="In neuem Tab öffnen"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-              <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-            </svg>
-          </a>
           <button type="button" class="jana-icon-btn" id="janaCloseBtn" aria-label="Assistent schließen">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -634,21 +626,6 @@
             <p>Ihre digitale DHL Kundenservice-Assistentin im Chat. Schreiben Sie mir Ihre Sendungsnummer und PLZ – ich helfe sofort.</p>
           </div>
 
-          <!-- Starter Quick Actions -->
-          <div class="jana-starters" id="janaChatStarters">
-            <button type="button" class="jana-starter-btn" data-prompt="Mein Paket ist beschädigt angekommen, ich möchte eine Schadensmeldung aufgeben.">
-              <span class="chip-dot is-red"></span>
-              Beschädigtes Paket melden (Schadensmeldung)
-            </button>
-            <button type="button" class="jana-starter-btn" data-prompt="Wo ist mein Paket 825643754000?">
-              <span class="chip-dot is-amber"></span>
-              Status 825643754000 (Nachforschung)
-            </button>
-            <button type="button" class="jana-starter-btn" data-prompt="Wie ist der Status meiner Sendung 003404302811?">
-              <span class="chip-dot is-green"></span>
-              Status 003404302811 (Zustellung)
-            </button>
-          </div>
         </div>
 
         <!-- Typing Indicator -->
@@ -669,19 +646,6 @@
             aria-label="Nachricht an Jana"
             maxlength="500"
           />
-          <button
-            type="button"
-            class="jana-composer-mic"
-            id="janaSwitchToVoiceBtn"
-            title="Stattdessen sprechen"
-            aria-label="Zu Sprachanruf wechseln"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-              <line x1="12" y1="19" x2="12" y2="22"/>
-            </svg>
-          </button>
           <button type="submit" class="jana-composer-send" aria-label="Nachricht senden">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <line x1="22" y1="2" x2="11" y2="13"/>
@@ -703,32 +667,94 @@
           </div>
         </div>
 
-        <!-- Compact Quick-Test Tracking Strip for Voice -->
-        <footer class="jana-studio-foot">
-          <div class="jana-foot-head">
-            <span class="jana-foot-label">Test-Sendungsnummern zum Ansagen</span>
-            <span class="jana-foot-hint" id="janaCopyHint">Klick kopiert</span>
-          </div>
-          <div class="jana-chip-row">
-            <button type="button" class="jana-chip" data-copy="825643754000" title="PLZ 06188 – Scanabriss (Nachforschung)">
-              <span class="chip-dot is-red"></span>825643754000 <em>NaFo</em>
-            </button>
-            <button type="button" class="jana-chip" data-copy="003404302811" title="PLZ 54411 – In Zustellung">
-              <span class="chip-dot is-green"></span>003404302811 <em>Live</em>
-            </button>
-            <button type="button" class="jana-chip" data-copy="003404348888" title="PLZ 59457 – Ablageort">
-              <span class="chip-dot is-amber"></span>003404348888 <em>Ablage</em>
-            </button>
-          </div>
-        </footer>
       </div>
         </div><!-- /.jana-console-col -->
       </div><!-- /.jana-studio-split -->
     </section>
   </div>
 
+  <!-- =====================================================================
+       WCAG 2.1 AA BARRIEREFREIHEIT (ACCESSIBILITY) TOOLBAR & PANEL
+       ===================================================================== -->
+  <div class="a11y-root">
+    <button
+      type="button"
+      class="a11y-fab"
+      id="a11yToggleBtn"
+      aria-expanded="false"
+      aria-controls="a11yPanel"
+      aria-label="Barrierefreiheit-Einstellungen öffnen (WCAG)"
+      title="Barrierefreiheit (WCAG 2.1 AA)"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="4.5" r="2"/>
+        <path d="M5 8.5h14"/>
+        <path d="M12 8.5v6"/>
+        <path d="M9 21l3-6.5 3 6.5"/>
+      </svg>
+      <span>Barrierefreiheit</span>
+    </button>
+
+    <aside
+      class="a11y-panel"
+      id="a11yPanel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="a11yPanelTitle"
+      hidden
+    >
+      <header class="a11y-panel-head">
+        <div>
+          <span class="a11y-badge">WCAG 2.1 AA</span>
+          <h2 id="a11yPanelTitle">Barrierefreiheit</h2>
+        </div>
+        <button type="button" class="a11y-close" id="a11yCloseBtn" aria-label="Barrierefreiheit-Menü schließen">✕</button>
+      </header>
+
+      <div class="a11y-panel-body">
+        <div class="a11y-row">
+          <span class="a11y-label">Schriftgröße</span>
+          <div class="a11y-font-controls" role="group" aria-label="Schriftgröße anpassen">
+            <button type="button" class="a11y-chip-btn" id="a11yFontDec" aria-label="Schrift verkleinern">A−</button>
+            <span class="a11y-font-val" id="a11yFontVal">100%</span>
+            <button type="button" class="a11y-chip-btn" id="a11yFontInc" aria-label="Schrift vergrößern">A+</button>
+          </div>
+        </div>
+
+        <button type="button" class="a11y-toggle" data-a11y-toggle="contrast" aria-pressed="false">
+          <span><strong>Hoher Kontrast</strong><small>Verstärkte Farben &amp; klare Rahmen (AAA)</small></span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a11y-toggle" data-a11y-toggle="readable" aria-pressed="false">
+          <span><strong>Lesefreundliche Schrift</strong><small>Größerer Zeilen- &amp; Zeichenabstand</small></span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a11y-toggle" data-a11y-toggle="focus" aria-pressed="false">
+          <span><strong>Links &amp; Fokus hervorheben</strong><small>Deutliche Tastatur-Fokusrahmen</small></span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a11y-toggle" data-a11y-toggle="motion" aria-pressed="false">
+          <span><strong>Animationen reduzieren</strong><small>Bewegungen &amp; Effekte pausieren</small></span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a11y-toggle" data-a11y-toggle="tts" aria-pressed="false">
+          <span><strong>Chat-Antworten vorlesen</strong><small>Liest neue Nachrichten von Marie vor</small></span>
+          <span class="a11y-switch" aria-hidden="true"></span>
+        </button>
+
+        <button type="button" class="a11y-reset-btn" id="a11yResetBtn">Alle Einstellungen zurücksetzen</button>
+      </div>
+    </aside>
+  </div>
+
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
   <script src="https://static-trial.cognigy.ai/webrtc/webRTCWidget.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/lib/marked.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

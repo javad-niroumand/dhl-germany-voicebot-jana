@@ -1163,6 +1163,7 @@ body {
   position: relative;
   display: flex;
   flex-direction: row;
+  align-items: stretch;
   flex: 1;
   min-height: 0;
 }
@@ -1183,9 +1184,11 @@ body {
 .jana-xapp-pane {
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  background: #f2f0eb;
+  background: #141418;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -2526,11 +2529,19 @@ body {
   background: #ffffff;
 }
 
+.jana-xapp-iframe[hidden],
+.jana-faq-side[hidden] {
+  display: none !important;
+}
+
 .jana-xapp-iframe {
   width: 100%;
-  flex: 1;
+  height: 100%;
+  min-height: 520px;
+  flex: 1 1 0%;
+  display: block;
   border: 0;
-  background: #f2f0eb;
+  background: #141418;
 }
 
 .jana-md-list {
@@ -2543,4 +2554,610 @@ body {
 
 .jana-md-list li {
   line-height: 1.4;
+}
+
+.jana-md-p {
+  margin: 0 0 6px;
+}
+
+.jana-md-p:last-child {
+  margin-bottom: 0;
+}
+
+.jana-md-heading {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffcc00;
+}
+
+.jana-md-code {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.jana-md-link {
+  color: #ffcc00;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.jana-md-table-wrap {
+  margin: 8px 0;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 204, 0, 0.25);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.jana-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.jana-md-table thead th {
+  background: rgba(255, 204, 0, 0.14);
+  color: #ffcc00;
+  font-weight: 800;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(255, 204, 0, 0.25);
+  white-space: nowrap;
+}
+
+.jana-md-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: #f4f4f6;
+  vertical-align: top;
+}
+
+.jana-md-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jana-md-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================================================
+   WCAG 2.1 AA BARRIEREFREIHEIT (ACCESSIBILITY) SUITE
+   ========================================================================== */
+.a11y-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 12000;
+  background: #111111;
+  color: #ffcc00;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 2px solid #ffcc00;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  transition: top 140ms ease;
+}
+
+.a11y-skip-link:focus {
+  top: 14px;
+  outline: 3px solid #d40511;
+  outline-offset: 2px;
+}
+
+.utility-a11y-btn {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.a11y-root {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 9990;
+}
+
+.a11y-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 204, 0, 0.55);
+  background: #15151a;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.a11y-fab:hover,
+.a11y-fab:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ffcc00;
+  outline: 3px solid #ffcc00;
+  outline-offset: 2px;
+}
+
+.a11y-panel[hidden] {
+  display: none !important;
+}
+
+.a11y-panel {
+  position: fixed;
+  left: 20px;
+  bottom: 74px;
+  width: min(330px, calc(100vw - 32px));
+  background: #16161c;
+  color: #f4f4f6;
+  border: 1.5px solid rgba(255, 204, 0, 0.45);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  z-index: 9995;
+}
+
+.a11y-panel-head {
+  background: #ffcc00;
+  color: #111111;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.a11y-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: #111111;
+  color: #ffcc00;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.a11y-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.a11y-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+  color: #111111;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-panel-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+
+.a11y-label {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.a11y-font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.a11y-chip-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  background: rgba(255, 204, 0, 0.14);
+  color: #ffcc00;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-font-val {
+  font-size: 12px;
+  font-weight: 800;
+  min-width: 38px;
+  text-align: center;
+}
+
+.a11y-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #f4f4f6;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.a11y-toggle strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.a11y-toggle small {
+  display: block;
+  font-size: 11px;
+  color: #a1a1aa;
+  margin-top: 1px;
+}
+
+.a11y-switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 150ms ease;
+}
+
+.a11y-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 150ms ease;
+}
+
+.a11y-toggle[aria-pressed="true"] {
+  border-color: #ffcc00;
+  background: rgba(255, 204, 0, 0.12);
+}
+
+.a11y-toggle[aria-pressed="true"] .a11y-switch {
+  background: #ffcc00;
+}
+
+.a11y-toggle[aria-pressed="true"] .a11y-switch::after {
+  transform: translateX(16px);
+  background: #111111;
+}
+
+.a11y-reset-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  color: #d4d4d8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-reset-btn:hover {
+  border-color: #d40511;
+  color: #ffffff;
+}
+
+/* Active Accessibility Modes */
+html.a11y-font-lg { font-size: 115%; }
+html.a11y-font-xl { font-size: 130%; }
+
+html.a11y-readable body,
+html.a11y-readable p,
+html.a11y-readable li,
+html.a11y-readable .jana-bubble {
+  line-height: 1.75 !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.12em !important;
+}
+
+html.a11y-focus a,
+html.a11y-focus button {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html.a11y-focus *:focus-visible {
+  outline: 3px solid #ffcc00 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px #111111 !important;
+}
+
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-contrast body,
+html.a11y-contrast .section-block,
+html.a11y-contrast .section-alt,
+html.a11y-contrast .dhl-footer {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-contrast .service-card,
+html.a11y-contrast .price-card,
+html.a11y-contrast .calc-card,
+html.a11y-contrast .b2b-card,
+html.a11y-contrast .quick-card,
+html.a11y-contrast .jana-studio {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffcc00 !important;
+}
+
+html.a11y-contrast p,
+html.a11y-contrast h1,
+html.a11y-contrast h2,
+html.a11y-contrast h3,
+html.a11y-contrast h4,
+html.a11y-contrast label,
+html.a11y-contrast .price-dims,
+html.a11y-contrast .calc-meta {
+  color: #ffffff !important;
+}
+
+html.a11y-contrast a,
+html.a11y-contrast .text-cta,
+html.a11y-contrast .dir-btn {
+  color: #ffcc00 !important;
+}
+
+@media (max-width: 768px) {
+  .a11y-root {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .a11y-fab {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .a11y-fab span { display: none; }
+  .a11y-panel {
+    left: 12px;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+  }
+}
+
+/* ==========================================================================
+   MOBILE-FIRST POLISH (PHONES & SMALL TABLETS)
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+}
+
+.jana-bubble {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jana-md-table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .dhl-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .utility-bar {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .main-nav-row {
+    height: 54px;
+    gap: 8px;
+  }
+
+  .dhl-logo svg {
+    width: 112px;
+    height: auto;
+  }
+
+  .hero-banner {
+    height: 290px;
+    border-radius: 16px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+  }
+
+  .section-h1,
+  .section-h2 {
+    font-size: 22px;
+  }
+
+  .sample-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tracking-result {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .promo-cta-row,
+  .calc-actions {
+    flex-wrap: wrap;
+  }
+
+  .promo-cta-row > *,
+  .calc-actions > * {
+    flex: 1 1 140px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Bottom-right Marie & Jana Launcher — zero overlap with bottom-left WCAG button */
+  .jana-widget-root {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .jana-launcher {
+    padding: 7px 12px 7px 8px;
+    gap: 8px;
+    max-width: calc(100vw - 78px);
+  }
+
+  .jana-launcher-avatar-wrap {
+    width: 36px;
+    height: 36px;
+  }
+
+  .jana-launcher-avatar-wrap.is-secondary {
+    margin-left: -12px;
+  }
+
+  .jana-launcher-text strong {
+    font-size: 13.5px;
+  }
+
+  .jana-launcher-text small {
+    font-size: 10.5px;
+  }
+
+  /* Full-width responsive Studio Drawer using dynamic viewport height (100dvh) */
+  .jana-studio {
+    width: calc(100vw - 24px);
+    height: min(640px, calc(100dvh - 24px - env(safe-area-inset-bottom)));
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom));
+    border-radius: 20px;
+  }
+
+  .jana-console-col {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .jana-panel {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .jana-chat-scroll {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .jana-composer-input,
+  .tracking-input,
+  .field-group select {
+    font-size: 16px;
+  }
+
+  .jana-composer {
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 420px) {
+  .jana-launcher-arrow {
+    display: none;
+  }
+
+  .jana-studio-head {
+    padding: 12px 14px;
+  }
+
+  .jana-mode-bar {
+    margin: 8px 12px 0;
+  }
+}
+
+.jana-faq-side {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #141418;
+  color: #f5f5f7;
+}
+
+.jana-faq-side-img {
+  width: 100%;
+  max-height: 280px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  object-fit: contain;
+  background: #0c0c10;
+  flex-shrink: 0;
+}
+
+.jana-faq-side h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.jana-faq-side p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d4d4d8;
 }
